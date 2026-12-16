@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="665" height="935" viewBox="0 0 665 935" role="img" aria-labelledby="title description">
+  <title id="title">Nimble Pricing Monitor · Architecture and data flow</title>
+  <desc id="description">Atlas request → Mara brief. Mara brief → Theo: explicit dated snapshots. Optional native map/extract commands → Theo: explicit dated snapshots. Theo: explicit dated snapshots → Validate and compare plans. Validate and compare plans → Dated Markdown memory. Validate and compare plans → Local intel: four roles. Validate and compare plans → Ren: local alert draft. Ren: local alert draft → Local alerts: Atlas and Ren.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-clock" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M24 11v14l9 6"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+  </defs>
+  <rect x="1" y="1" width="663" height="933" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M219.5,68.26 C219.5,78.99 219.5,91.09 219.5,102.63" class="edge-bg"/><path d="M219.5,68.26 C219.5,78.99 219.5,91.09 219.5,102.63" class="edge"/><polygon class="arrow" points="223.1,102.57 219.5,112.87 215.89,102.57"/></g>
+    <g class="gray"><path d="M254.93,185.46 C267.58,197.4 282.07,211.09 295.7,223.96" class="edge-bg"/><path d="M254.93,185.46 C267.58,197.4 282.07,211.09 295.7,223.96" class="edge"/><polygon class="arrow" points="298.03,221.21 303.04,230.9 293.08,226.45"/></g>
+    <g class="violet"><path d="M431.98,189.32 C420.25,200.4 407.26,212.67 394.98,224.27" class="edge-bg"/><path d="M431.98,189.32 C420.25,200.4 407.26,212.67 394.98,224.27" class="edge dash"/><polygon class="arrow" points="397.71,226.65 387.74,231.1 392.75,221.41"/></g>
+    <g class="gray"><path d="M345.5,310.32 C345.5,319.96 345.5,330.5 345.5,340.72" class="edge-bg"/><path d="M345.5,310.32 C345.5,319.96 345.5,330.5 345.5,340.72" class="edge"/><polygon class="arrow" points="349.1,340.57 345.5,350.87 341.89,340.57"/></g>
+    <g class="gray"><path d="M282.57,431.5 C262.71,443.33 240.68,456.46 220.48,468.49" class="edge-bg"/><path d="M282.57,431.5 C262.71,443.33 240.68,456.46 220.48,468.49" class="edge"/><polygon class="arrow" points="222.58,471.44 211.89,473.61 218.89,465.24"/></g>
+    <g class="gray"><path d="M346.99,431.39 C346.48,463.82 341.25,510.67 318.5,544 308.66,558.42 295.18,570.65 280.67,580.85" class="edge-bg"/><path d="M346.99,431.39 C346.48,463.82 341.25,510.67 318.5,544 308.66,558.42 295.18,570.65 280.67,580.85" class="edge"/><polygon class="arrow" points="282.74,583.81 272.15,586.44 278.79,577.78"/></g>
+    <g class="gray"><path d="M355.3,431.48 C367.3,486.34 380.69,589.32 333.5,657 323.12,671.89 308.94,684.23 293.55,694.36" class="edge-bg"/><path d="M355.3,431.48 C367.3,486.34 380.69,589.32 333.5,657 323.12,671.89 308.94,684.23 293.55,694.36" class="edge"/><polygon class="arrow" points="295.6,697.33 284.94,699.63 291.84,691.18"/></g>
+    <g class="gray"><path d="M191.5,770.3 C191.5,779.85 191.5,790.44 191.5,800.66" class="edge-bg"/><path d="M191.5,770.3 C191.5,779.85 191.5,790.44 191.5,800.66" class="edge"/><polygon class="arrow" points="195.1,800.48 191.5,810.78 187.89,800.48"/></g>
+    <g class="ink"><rect class="node" x="124.5" y="-0.01" width="190" height="68" rx="14"/><circle class="well" cx="155.5" cy="33.99" r="20"/><use xlink:href="#i-send" transform="translate(142.3,20.79) scale(.55)"/><text x="240.5" y="39.99" class="main">Atlas request</text></g>
+    <g class="blue"><rect class="node" x="136" y="116.99" width="167" height="68" rx="14"/><circle class="well" cx="167" cy="150.99" r="20"/><use xlink:href="#i-list" transform="translate(153.8,137.79) scale(.55)"/><text x="240.5" y="156.99" class="main">Mara brief</text></g>
+    <g class="blue"><rect class="node" x="222" y="234" width="247" height="76" rx="14"/><circle class="well" cx="253" cy="272" r="20"/><use xlink:href="#i-clock" transform="translate(239.8,258.8) scale(.55)"/><text x="366.5" y="266.5" class="main">Theo: explicit dated</text><text x="366.5" y="289.5" class="main">snapshots</text></g>
+    <g class="ink"><rect class="node" x="330" y="112.99" width="283" height="76" rx="14"/><circle class="well" cx="361" cy="150.99" r="20"/><use xlink:href="#i-code" transform="translate(347.8,137.79) scale(.55)"/><text x="492.5" y="145.49" class="main">Optional native</text><text x="492.5" y="168.49" class="main">map/extract commands</text></g>
+    <g class="violet"><rect class="node" x="212.5" y="355" width="266" height="76" rx="14"/><circle class="well" cx="243.5" cy="393" r="20"/><use xlink:href="#i-shield" transform="translate(230.3,379.8) scale(.55)"/><text x="366.5" y="387.5" class="main">Validate and compare</text><text x="366.5" y="410.5" class="main">plans</text></g>
+    <g class="green"><rect class="node" x="0" y="476" width="305" height="68" rx="14"/><circle class="well" cx="31" cy="510" r="20"/><use xlink:href="#i-check" transform="translate(17.8,496.8) scale(.55)"/><text x="173.5" y="516" class="main">Dated Markdown memory</text></g>
+    <g class="green"><rect class="node" x="62.5" y="589" width="258" height="68" rx="14"/><circle class="well" cx="93.5" cy="623" r="20"/><use xlink:href="#i-check" transform="translate(80.3,609.8) scale(.55)"/><text x="212.5" y="629" class="main">Local intel: four roles</text></g>
+    <g class="green"><rect class="node" x="66" y="701.99" width="251" height="68" rx="14"/><circle class="well" cx="97" cy="735.99" r="20"/><use xlink:href="#i-pen" transform="translate(83.8,722.79) scale(.55)"/><text x="212.5" y="741.99" class="main">Ren: local alert draft</text></g>
+    <g class="green"><rect class="node" x="40" y="814.99" width="303" height="68" rx="14"/><circle class="well" cx="71" cy="848.99" r="20"/><use xlink:href="#i-check" transform="translate(57.8,835.79) scale(.55)"/><text x="212.5" y="854.99" class="main">Local alerts: Atlas and Ren</text></g>
+  </g>
+</svg>

@@ -4,9 +4,9 @@ Compare dated competitor-pricing snapshots, retain the evidence sources, and pre
 
 The collection command adapter follows the public [Nimble competitor-positioning skill](https://github.com/Nimbleway/agent-skills), while the team and room split follows the [Alook](https://github.com/alookai/alook) integration pattern.
 
-## Run
+## Run offline
 
-Python 3.10+; no Python packages required.
+The offline demo uses only the Python 3.10+ standard library.
 
 ```powershell
 python -B app.py demo
@@ -36,17 +36,7 @@ Using them separately requires an installed Nimble CLI and your process `NIMBLE_
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[Atlas request] --> M[Mara brief]
-    M --> T[Theo: explicit dated snapshots]
-    C[Optional native map/extract commands] -.-> T
-    T --> D[Validate and compare plans]
-    D --> S[Dated Markdown memory]
-    D --> I[Local intel: four roles]
-    D --> R[Ren: local alert draft]
-    R --> P[Local alerts: Atlas and Ren]
-```
+![Nimble Pricing Monitor · Architecture and data flow](docs/architecture.svg)
 
 ## Code map
 
